@@ -42,3 +42,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Arial
 .big-screen-without-10giga #card-fedai{left:1176px;top:400px}
 .big-screen-without-10giga #card-uae{left:360px;top:400px}
 .big-screen-without-10giga #card-access{left:768px;top:400px}
+
+#screensaver{position:fixed;inset:0;z-index:60;width:100%;height:100%;border:0;padding:0;background:#000;cursor:pointer}
+#screensaver video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
