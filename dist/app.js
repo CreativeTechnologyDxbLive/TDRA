@@ -1,6 +1,5 @@
 const stage = document.getElementById('stage');
 const layer = document.getElementById('video-layer');
-const player = document.getElementById('player');
 const projectFrame = document.getElementById('project-frame');
 
 function fit() {
@@ -19,76 +18,122 @@ function runCinematicIntro() {
 
 runCinematicIntro();
 
-document.querySelectorAll('.card').forEach(card => card.addEventListener('click', () => {
-  if (card.dataset.link) {
-    projectFrame.src = card.dataset.link;
-    layer.classList.add('video-layer-on', 'has-frame');
-    layer.setAttribute('aria-hidden', 'false');
-    resetIdleTimer();
-    return;
-  }
-  const destination = card.dataset.video;
-  if (destination) window.open(destination, '_blank', 'noopener,noreferrer');
-}));
+const fedAiCard = document.getElementById('card-fedai');
+const backButton = document.getElementById('home-btn');
+let fedAiPlayer;
 
-function goHome() {
-  layer.classList.remove('video-layer-on', 'has-video', 'has-frame');
-  layer.setAttribute('aria-hidden', 'true');
-  projectFrame.removeAttribute('src');
-  resetIdleTimer();
-  setTimeout(() => { player.pause(); player.removeAttribute('src'); player.load(); }, 600);
+function connectFedAiPlayer() {
+  if (fedAiPlayer || !window.Vimeo?.Player) return;
+  fedAiPlayer = new window.Vimeo.Player(projectFrame);
+  if (!layer.inert) fedAiPlayer.play().catch(() => {});
 }
 
-document.getElementById('home-btn').addEventListener('click', goHome);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && layer.classList.contains('video-layer-on')) goHome(); });
+document.getElementById('vimeo-sdk').addEventListener('load', connectFedAiPlayer);
+connectFedAiPlayer();
+
+fedAiCard.addEventListener('click', () => {
+  layer.inert = false;
+  layer.classList.add('video-layer-on');
+  layer.setAttribute('aria-hidden', 'false');
+  backButton.hidden = true;
+  layer.focus({ preventScroll: true });
+  resetIdleTimer();
+  fedAiPlayer?.play().catch(() => {});
+});
+
+function goHome() {
+  fedAiPlayer?.pause().catch(() => {});
+  layer.classList.remove('video-layer-on');
+  layer.inert = true;
+  backButton.hidden = true;
+  layer.setAttribute('aria-hidden', 'true');
+  fedAiCard.focus({ preventScroll: true });
+  resetIdleTimer();
+}
+
+function revealBackButton() {
+  if (layer.inert || !backButton.hidden) return;
+  backButton.hidden = false;
+  backButton.focus({ preventScroll: true });
+}
+
+layer.addEventListener('click', revealBackButton);
+layer.addEventListener('keydown', event => {
+  if (event.target !== layer || (event.key !== 'Enter' && event.key !== ' ')) return;
+  event.preventDefault();
+  revealBackButton();
+});
+backButton.addEventListener('click', goHome);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !layer.inert) goHome();
+});
 
 const screensaver = document.getElementById('screensaver');
-const screensaverVideo = screensaver.querySelector('video');
-const screensaverPlaylist = JSON.parse(screensaverVideo.dataset.playlist);
+const screensaverVideos = Array.from(screensaver.querySelectorAll('video'));
 const idleDelay = 60_000;
 let idleTimer;
-let screensaverIndex = 0;
-let screensaverFailures = 0;
+let activeScreensaverVideo;
+let pendingPlayback;
+
+function rewindScreensaverVideo(video) {
+  video.pause();
+  if (video.currentTime !== 0) video.currentTime = 0;
+  video.classList.remove('is-active');
+}
 
 function resetIdleTimer() {
   clearTimeout(idleTimer);
-  if (document.hidden || !screensaver.hidden || layer.classList.contains('video-layer-on')) return;
-  idleTimer = setTimeout(() => {
-    screensaverIndex = 0;
-    screensaverFailures = 0;
+  if (!screensaver.hidden) return;
+
+  if (pendingPlayback) {
+    rewindScreensaverVideo(pendingPlayback.video);
+    pendingPlayback = undefined;
+  }
+
+  if (document.hidden || layer.classList.contains('video-layer-on')) return;
+  idleTimer = setTimeout(() => playScreensaverClip(0), idleDelay);
+}
+
+function playScreensaverClip(startIndex) {
+  const available = screensaverVideos.slice(startIndex).concat(screensaverVideos.slice(0, startIndex));
+  const video = available.find(clip => !clip.error);
+  if (!video) {
+    stopScreensaver();
+    return;
+  }
+
+  if (video.ended) video.currentTime = 0;
+  const playback = { video };
+  pendingPlayback = playback;
+  video.play().then(() => {
+    if (pendingPlayback !== playback) return;
+    pendingPlayback = undefined;
+    const previous = activeScreensaverVideo;
+    activeScreensaverVideo = video;
+    video.classList.add('is-active');
     screensaver.hidden = false;
-    playScreensaverClip();
-  }, idleDelay);
-}
-
-function playScreensaverClip() {
-  screensaverVideo.src = screensaverPlaylist[screensaverIndex];
-  screensaverVideo.play().catch(error => {
-    if (!screensaver.hidden && error.name === 'NotAllowedError') stopScreensaver();
+    if (previous && previous !== video) rewindScreensaverVideo(previous);
+  }).catch(() => {
+    if (pendingPlayback === playback) stopScreensaver();
   });
-}
-
-function nextScreensaverClip() {
-  if (screensaver.hidden) return;
-  screensaverIndex = (screensaverIndex + 1) % screensaverPlaylist.length;
-  playScreensaverClip();
 }
 
 function stopScreensaver() {
   screensaver.hidden = true;
-  screensaverVideo.pause();
-  screensaverVideo.removeAttribute('src');
-  screensaverVideo.load();
+  pendingPlayback = undefined;
+  activeScreensaverVideo = undefined;
+  screensaverVideos.forEach(rewindScreensaverVideo);
   resetIdleTimer();
 }
 
-screensaverVideo.addEventListener('ended', nextScreensaverClip);
-screensaverVideo.addEventListener('playing', () => { screensaverFailures = 0; });
-screensaverVideo.addEventListener('error', () => {
-  if (screensaver.hidden) return;
-  screensaverFailures++;
-  if (screensaverFailures >= screensaverPlaylist.length) stopScreensaver();
-  else nextScreensaverClip();
+screensaverVideos.forEach((video, index) => {
+  const next = () => {
+    if (activeScreensaverVideo === video && !pendingPlayback) {
+      playScreensaverClip((index + 1) % screensaverVideos.length);
+    }
+  };
+  video.addEventListener('ended', next);
+  video.addEventListener('error', next);
 });
 screensaver.addEventListener('click', stopScreensaver);
 document.addEventListener('pointermove', resetIdleTimer, { passive: true });
