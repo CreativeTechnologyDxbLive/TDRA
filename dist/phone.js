@@ -27,9 +27,36 @@ function runPhoneIntro() {
 
 runPhoneIntro();
 
-document.querySelectorAll('.phone-card').forEach(card => card.addEventListener('click', () => {
-  const destination = card.dataset.link || card.dataset.video;
-  if (destination) window.location.assign(destination);
+function openAppWithFallback(card) {
+  const scheme = card.dataset.link || card.dataset.video;
+  if (!scheme) return;
+  const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const fallback = isIos ? card.dataset.fallbackIos : isAndroid ? card.dataset.fallbackAndroid : card.dataset.fallbackAndroid;
+  if (!fallback) {
+    window.location.assign(scheme);
+    return;
+  }
+  let leftPage = false;
+  let timer;
+  const onHidden = () => {
+    if (document.hidden) {
+      leftPage = true;
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onHidden);
+    }
+  };
+  document.addEventListener('visibilitychange', onHidden);
+  window.location.assign(scheme);
+  timer = window.setTimeout(() => {
+    document.removeEventListener('visibilitychange', onHidden);
+    if (!leftPage) window.location.assign(fallback);
+  }, 1400);
+}
+
+document.querySelectorAll('.phone-card').forEach(card => card.addEventListener('click', event => {
+  event.preventDefault();
+  openAppWithFallback(card);
 }));
 
 function goHome() {
