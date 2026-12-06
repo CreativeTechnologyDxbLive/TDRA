@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TDRA — UAE PASS and UAEPay</title>
+    <link rel="stylesheet" href="phone.css" />
+  </head>
+  <body>
+    <main id="phone-screen" aria-label="TDRA UAE PASS and UAEPay">
+      <div class="phone-bg" aria-hidden="true"><div class="phone-atmosphere"></div><div class="phone-floor"></div></div>
+      <header class="phone-header">
+        <div id="phone-logo" aria-label="TDRA official logo"><object data="assets/logo.png" type="image/png" aria-label="Telecommunications and Digital Government Regulatory Authority"></object></div>
+        <div class="phone-beam" aria-hidden="true"><span></span><i></i><b></b></div>
+      </header>
+      <section class="phone-cards" aria-label="Projects">
+        <button class="phone-card" data-project="UAE PASS" data-link="https://uaepass.ae/" data-video="videos/uae-pass.mp4" aria-label="Open UAE PASS"><span class="phone-face"><img src="assets/uae-pass.png" alt="UAE PASS" /></span><span class="phone-glow"></span></button>
+        <button class="phone-card" data-project="UAEPay" data-link="https://uaepay.ae/ar#about-us" data-video="videos/uaepay.mp4" aria-label="Open UAEPay"><span class="phone-face"><img src="assets/uaepay.png" alt="UAEPay" /></span><span class="phone-glow"></span></button>
+      </section>
+      <section id="phone-video" aria-hidden="true" aria-label="Project video">
+        <video id="phone-player" playsinline controls></video>
+        <div class="phone-fallback"><div>TDRA DIGITAL INITIATIVE</div><strong id="phone-title"></strong><span></span><p>Project video playback is ready for the final media asset.</p></div>
+        <button id="phone-home" type="button" aria-label="Return home">HOME</button>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="phone.js"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TDRA Interactive Home</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="big-screen-page">
+    <div id="stage" aria-label="TDRA Interactive Home">
+      <div id="background" aria-hidden="true">
+        <div id="floor" class="grid-plane"></div><div id="ceiling" class="grid-plane"></div><div class="background-atmosphere"></div>
+      </div>
+      <div id="logo" aria-label="TDRA official logo"><object data="assets/logo.png" type="image/png" aria-label="Telecommunications and Digital Government Regulatory Authority"></object></div>
+      <div id="beam" aria-hidden="true"><div class="beam-line"></div><div class="beam-haze"></div><div class="beam-star"></div></div>
+      <section id="cards" aria-label="TDRA projects">
+        <button class="card" id="card-10giga" data-video="videos/10giga.mp4" aria-label="Open 10GIGA video"><span class="face"><img src="assets/10giga.png" alt="10GIGA" /></span><span class="glow"></span><span class="reflect"></span></button>
+        <button class="card" id="card-fedai" data-video="videos/fed-ai.mp4" aria-label="Open FED AI video"><span class="face"><img src="assets/fed-ai.png" alt="FED AI" /></span><span class="glow"></span><span class="reflect"></span></button>
+        <button class="card" id="card-dispute" data-video="videos/dispute.mp4" aria-label="Open Dispute Resolution video"><span class="face dispute-face"><img src="assets/dispute.png" alt="Dispute Resolution with Service Providers" /></span><span class="glow"></span><span class="reflect"></span></button>
+        <button class="card" id="card-uae" data-video="videos/uae.mp4" aria-label="Open UAE Digital Government video"><span class="face"><img src="assets/uae.png" alt="UAE Digital Government" /></span><span class="glow"></span><span class="reflect"></span></button>
+        <button class="card" id="card-access" data-video="videos/accessibility.mp4" aria-label="Open UAE Digital Accessibility video"><span class="face"><img src="assets/accessibility.png" alt="UAE Digital Accessibility" /></span><span class="glow"></span><span class="reflect"></span></button>
+      </section>
+      <section id="video-layer" aria-hidden="true" aria-label="Project video">
+        <video id="player" playsinline controls></video>
+        <div id="video-fallback"><div class="fallback-kicker">TDRA DIGITAL INITIATIVE</div><div id="fallback-title"></div><div class="fallback-rule"></div><p>Project video playback is ready for the final media asset.</p></div>
+        <button id="home-btn" aria-label="Home">HOME</button>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
