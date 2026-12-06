@@ -2,3 +2,7 @@
 @media(max-width:640px){.launcher-header{top:5vh}.launcher-header img{width:78vw;height:52px}.launcher-content{padding-top:12vh}.launcher-content h1{margin-bottom:28px}.launcher-cards{grid-template-columns:1fr;gap:20px}.launch-card{min-height:220px;padding:24px}.big-screen-device{width:170px;height:100px}.phone-device{width:66px;height:116px}.card-note{font-size:12px}}
 .launch-card:active{transform:translateY(-2px) scale(.975);filter:brightness(1.35);box-shadow:inset 0 0 54px rgba(44,193,255,.55),0 0 34px rgba(54,216,255,.8)}
 .card-label{margin-top:20px}
+
+.launcher-variant{display:inline-block;margin-top:16px;padding:12px 18px;color:#a6edff;text-underline-offset:4px}
+.launcher-variant:focus-visible{outline:2px solid #a6edff;outline-offset:2px;border-radius:6px}
+@media(max-width:640px){body{overflow-y:auto}.launcher-content{padding-bottom:24px}}

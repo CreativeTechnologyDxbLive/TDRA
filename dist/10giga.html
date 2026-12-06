@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>10GIGA Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      #stage { background: #020b1c url("assets/Stage background.png") center / cover; }
+      .dashboard-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .dashboard-back { position: absolute; top: 40px; left: 40px; }
+      .dashboard-back, dialog button {
+        padding: 14px 22px; color: white; background: #061a36; border: 1px solid #539fd1;
+        border-radius: 999px; font: inherit; cursor: pointer; text-decoration: none;
+      }
+      .dashboard-cards {
+        position: absolute; inset: 31% 8% 13%; display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 36px;
+      }
+      .dashboard-card { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+      .dashboard-card img { display: block; width: 100%; height: auto; }
+      .dashboard-card:hover { filter: brightness(1.15); }
+      :focus-visible { outline: 3px solid #87e8ff; outline-offset: 6px; }
+      dialog { color: white; background: #061a36; border: 1px solid #539fd1; border-radius: 24px; padding: 32px; }
+      dialog::backdrop { background: rgb(0 0 0 / 70%); }
+      dialog h1 { margin-top: 0; }
+    </style>
+  </head>
+  <body>
+    <main id="stage" aria-label="10GIGA Dashboard">
+      <video class="dashboard-video" src="assets/10giga-dashboard-web.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+      <a class="dashboard-back" href="big-screen.html">Back to projects</a>
+      <section class="dashboard-cards" aria-label="10GIGA experiences">
+        <button class="dashboard-card" type="button" data-experience="Mobile">
+          <img src="assets/HUB_BUTTON_01_MOBILE_ON.png" alt="Mobile" />
+        </button>
+        <button class="dashboard-card" type="button" data-experience="Campus">
+          <img src="assets/HUB_BUTTON_02_CAMPUS_ON.png" alt="Campus" />
+        </button>
+        <button class="dashboard-card" type="button" data-experience="Home">
+          <img src="assets/HUB_BUTTON_03_HOME_ON.png" alt="Home" />
+        </button>
+      </section>
+    </main>
+    <dialog aria-labelledby="experience-title">
+      <h1 id="experience-title"></h1>
+      <p>Content for this experience is pending.</p>
+      <form method="dialog"><button type="submit">Back to dashboard</button></form>
+    </dialog>
+    <script>
+      const stage = document.getElementById('stage');
+      const experience = document.querySelector('dialog');
+      const experienceTitle = document.getElementById('experience-title');
+
+      function fitDashboard() {
+        const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+        stage.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+      }
+
+      addEventListener('resize', fitDashboard);
+      fitDashboard();
+
+      document.querySelectorAll('[data-experience]').forEach(card => {
+        card.addEventListener('click', () => {
+          experienceTitle.textContent = card.dataset.experience;
+          experience.showModal();
+        });
+      });
+    </script>
+  </body>
+</html>
