@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TDRA Project</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="big-screen-page project-page">
+    <main id="stage" aria-label="TDRA project">
+      <div id="background" aria-hidden="true">
+        <div id="floor" class="grid-plane"></div><div id="ceiling" class="grid-plane"></div><div class="background-atmosphere"></div>
+      </div>
+      <a class="project-back" href="big-screen.html" aria-label="Back to big screen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M19 12H5M12 19L5 12L12 5" />
+        </svg>
+      </a>
+      <h1 id="logo" hidden><img id="project-logo" alt="" /></h1>
+      <div id="beam" aria-hidden="true"><div class="beam-line"></div><div class="beam-haze"></div><div class="beam-star"></div></div>
+      <section id="cards" aria-label="Project options" hidden>
+        <a class="card" id="project-platform" target="_blank" rel="noopener noreferrer">
+          <span class="face"><span>Platform</span><small hidden>Link pending</small></span><span class="glow"></span><span class="reflect"></span>
+        </a>
+        <button class="card" id="project-video" type="button" aria-controls="video-layer">
+          <span class="face"><span>Video</span></span><span class="glow"></span><span class="reflect"></span>
+        </button>
+      </section>
+      <p class="project-missing" hidden>Project unavailable.</p>
+    </main>
+    <section id="video-layer" tabindex="-1" inert aria-hidden="true" aria-label="Project video">
+      <iframe id="project-frame" loading="eager" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Project video"></iframe>
+      <button id="home-btn" type="button" aria-label="Back to project options" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M19 12H5M12 19L5 12L12 5" />
+        </svg>
+      </button>
+    </section>
+    <script src="app.js"></script>
+    <script src="project.js"></script>
+  </body>
+</html>

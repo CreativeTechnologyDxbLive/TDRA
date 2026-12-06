@@ -47,3 +47,17 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Arial
 #screensaver video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden;pointer-events:none}
 #screensaver video.is-active{visibility:visible}
 .screensaver-dismiss{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer}
+
+
+.project-page [hidden]{display:none!important}
+.project-page #logo{margin:40px 0 0;height:130px}
+.project-page #logo img{width:640px;height:130px}
+.project-page #project-platform,.project-page #project-video{top:400px;width:384px;height:272px}
+.project-page #project-platform{left:562px;animation-delay:1.6s}
+.project-page #project-video{left:974px;animation-delay:1.9s}
+.project-page #cards .face{flex-direction:column;gap:16px;font-size:54px;font-weight:700}
+.project-page #cards .face small{font-size:24px;font-weight:400}
+.project-page .card[aria-disabled="true"],.project-page .card:disabled{pointer-events:none;filter:brightness(.6)}
+.project-back{position:absolute;top:40px;left:40px;z-index:6;color:#fff;border:1.5px solid rgba(60,160,255,.6);border-radius:10px;padding:14px 21px;box-shadow:0 0 20px rgba(30,130,255,.4)}
+.project-back svg{display:block}
+.project-missing{position:absolute;top:400px;left:0;right:0;z-index:4;text-align:center;font-size:44px}
