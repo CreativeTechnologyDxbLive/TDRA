@@ -10,6 +10,7 @@ function fit() {
 
 addEventListener('resize', fit);
 fit();
+stage.setAttribute('data-fitted', '');
 
 function runCinematicIntro() {
   // The reference interface uses the CSS animation sequence directly:
