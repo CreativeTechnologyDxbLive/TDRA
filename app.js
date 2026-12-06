@@ -2,7 +2,6 @@ const stage = document.getElementById('stage');
 const layer = document.getElementById('video-layer');
 const player = document.getElementById('player');
 const projectFrame = document.getElementById('project-frame');
-const fallbackTitle = document.getElementById('fallback-title');
 
 function fit() {
   const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
