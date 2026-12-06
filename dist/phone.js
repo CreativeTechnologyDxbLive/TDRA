@@ -29,7 +29,7 @@ runPhoneIntro();
 
 document.querySelectorAll('.phone-card').forEach(card => card.addEventListener('click', () => {
   const destination = card.dataset.link || card.dataset.video;
-  if (destination) window.open(destination, '_blank', 'noopener,noreferrer');
+  if (destination) window.location.assign(destination);
 }));
 
 function goHome() {
