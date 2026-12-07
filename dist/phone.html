@@ -14,7 +14,21 @@
         <div class="phone-beam" aria-hidden="true"><div class="beam-line"></div><div class="beam-haze"></div><div class="beam-star"></div></div>
       </header>
       <section class="phone-cards" aria-label="Projects">
-        <a class="phone-card" href="uaepass://" data-project="UAE PASS" data-link="uaepass://" aria-label="Open UAE PASS"><span class="phone-face"><img src="assets/uae-pass.png" alt="UAE PASS" /></span><span class="phone-glow"></span></a>
+        <!-- <a class="phone-card" href="uaepass://" data-project="UAE PASS" data-link="uaepass://" aria-label="Open UAE PASS"><span class="phone-face"><img src="assets/uae-pass.png" alt="UAE PASS" /></span><span class="phone-glow"></span></a>
+        -->
+
+        <a class="phone-card"
+   href="intent://#Intent;scheme=uaepass;package=ae.uaepass.mainapp;end"
+   data-project="UAE PASS"
+   data-link="intent://#Intent;scheme=uaepass;package=ae.uaepass.mainapp;end"
+   aria-label="Open UAE PASS">
+
+    <span class="phone-face">
+        <img src="assets/uae-pass.png" alt="UAE PASS" />
+    </span>
+
+    <span class="phone-glow"></span>
+</a>
         <a class="phone-card" href="uaepay://" data-project="UAEPay" data-link="uaepay://" data-fallback-ios="https://apps.apple.com/ae/app/uaepay/id6754443610" data-fallback-android="https://play.google.com/store/apps/details?id=ae.uaepay" aria-label="Open UAEPay"><span class="phone-face"><img src="assets/uaepay.png" alt="UAEPay" /></span><span class="phone-glow"></span></a>
       </section>
       <section id="phone-video" aria-hidden="true" aria-label="Project video">
