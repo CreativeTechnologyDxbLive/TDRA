@@ -8,7 +8,7 @@
 
 html{overflow-y:auto}
 body{overflow:visible}
-.phone-cards{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px))}
+.phone-cards{padding-top:28px;padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px))}
 
 @media (max-height:800px){
   .phone-header{padding-top:24px}
