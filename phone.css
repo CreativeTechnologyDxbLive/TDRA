@@ -13,6 +13,7 @@ body{overflow:visible}
 @media (max-height:800px){
   .phone-header{padding-top:24px}
   .phone-header #phone-logo{margin-top:clamp(16px,5svh,42px)}
-  .phone-beam{margin-top:28px}
+  .phone-beam{margin-top:44px}
+  .phone-beam .beam-line{clip-path:inset(40px 0 0)}
   .phone-cards{gap:clamp(24px,4.8svh,40px)}
 }
