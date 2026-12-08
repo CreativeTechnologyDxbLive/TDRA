@@ -1,43 +1,19 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>TDRA — UAE PASS and UAEPay</title>
-    <link rel="stylesheet" href="phone.css" />
-  </head>
-  <body>
-    <main id="phone-screen" aria-label="TDRA UAE PASS and UAEPay">
-      <div class="phone-bg" aria-hidden="true"><div class="phone-atmosphere"></div><div class="phone-floor"></div></div>
-      <header class="phone-header">
-        <div id="phone-logo" aria-label="TDRA official logo"><img src="assets/TDRA bilingual logo.png" alt="Telecommunications and Digital Government Regulatory Authority" /></div>
-        <div class="phone-beam" aria-hidden="true"><div class="beam-line"></div><div class="beam-haze"></div><div class="beam-star"></div></div>
-      </header>
-      <section class="phone-cards" aria-label="Projects">
-    <a class="phone-card" href="uaepass://" data-project="UAE PASS" data-link="uaepass://" aria-label="Open UAE PASS"><span class="phone-face"><img src="assets/uae-pass.png" alt="UAE PASS" /></span><span class="phone-glow"></span></a>
-        
-<!-- 
-        <a class="phone-card"
-   href="intent://#Intent;scheme=uaepass;package=ae.uaepass.mainapp;end"
-   data-project="UAE PASS"
-   data-link="intent://#Intent;scheme=uaepass;package=ae.uaepass.mainapp;end"
-   aria-label="Open UAE PASS">
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#020b1c;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}button{font:inherit}#phone-screen{position:relative;min-height:100svh;width:100%;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#020b1c}.phone-bg,.phone-atmosphere{position:absolute;inset:0;pointer-events:none}.phone-bg{background:radial-gradient(ellipse 90% 35% at 50% 12%,rgba(20,90,190,.4),transparent 70%),radial-gradient(ellipse 90% 30% at 50% 100%,rgba(15,70,160,.4),transparent 70%)}.phone-atmosphere{background:radial-gradient(ellipse at 50% 38%,rgba(5,50,100,.2),transparent 52%)}.phone-floor{position:absolute;left:-50%;bottom:-60px;width:200%;height:420px;background-image:linear-gradient(rgba(40,110,200,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(40,110,200,.3) 1px,transparent 1px);background-size:48px 48px;transform:perspective(380px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%)}.phone-header{position:relative;z-index:2;width:100%;padding:42px 24px 0}.phone-header #phone-logo{height:58px;margin-top:80px;display:flex;justify-content:center;opacity:0;animation:fade 1.4s ease .2s forwards}.phone-header img{width:min(340px,88vw);height:58px;object-fit:contain}.phone-beam{position:relative;margin-top:80px;height:2px;width:100%;opacity:0;transform:scaleX(.02);animation:beam 2s cubic-bezier(.65,0,.2,1) .5s forwards}.phone-beam .beam-line{position:absolute;left:0;right:0;top:-78px;height:160px;background:url("assets/Horizon lighting.png") center 18%/100% auto no-repeat}.phone-beam .beam-haze,.phone-beam .beam-star{display:none}.phone-cards{position:relative;z-index:2;width:min(100%,430px);flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:80px;padding:0px 32px 70px}.phone-card{position:relative;height:190px;border:0;padding:0;background:none;cursor:pointer;opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;-webkit-tap-highlight-color:transparent;transition:transform .2s}.phone-card:nth-child(2){animation-delay:.3s}.phone-card:active{transform:scale(.97)}.phone-card:focus-visible{outline:2px solid #8feeff;outline-offset:8px}.phone-face{position:absolute;inset:0;border-radius:28px;background:linear-gradient(170deg,rgba(18,62,112,.55),rgba(5,25,58,.85) 55%,rgba(4,30,70,.95));border:1.5px solid rgba(205,218,235,.7);box-shadow:inset 0 0 36px rgba(40,140,255,.4),inset 0 1px 0 rgba(235,244,255,.7),0 0 16px rgba(190,215,245,.28),0 0 34px rgba(25,120,240,.4);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;overflow:hidden}.phone-face::before{content:"";position:absolute;inset:-1.5px;border-radius:28px;padding:2.5px;background:conic-gradient(from 0deg,transparent 0deg,transparent 250deg,rgba(150,225,255,.9) 310deg,#fff 340deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 6px #7fd8ff);animation:spin 4.5s linear infinite;pointer-events:none}.phone-face img{position:relative;z-index:1;width:84%;height:84%;object-fit:contain}.phone-glow{position:absolute;left:50%;bottom:-24px;width:46%;height:12px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#bff4ff 0,#22c3ff 35%,transparent 72%);box-shadow:0 0 26px 5px rgba(40,180,255,.45);filter:blur(3px);animation:pulse 3s ease-in-out infinite}.phone-glow::before{content:"";position:absolute;left:50%;top:-6px;width:150%;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 20%,rgba(40,170,255,.5),transparent 70%)}#phone-video{position:absolute;inset:0;z-index:10;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;display:flex;align-items:center;justify-content:center}#phone-video.open{opacity:1;pointer-events:auto}#phone-player{width:100%;height:100%;object-fit:contain;display:none;background:radial-gradient(ellipse at 50% 40%,#093e6d,#020b1c 68%)}#phone-video.has-video #phone-player{display:block}#phone-video.has-video .phone-fallback{display:none}.phone-fallback{text-align:center;letter-spacing:.15em;text-transform:uppercase}.phone-fallback strong{display:block;font-size:clamp(42px,12vw,80px);letter-spacing:.04em;margin:22px 20px}.phone-fallback span{display:block;width:180px;height:2px;margin:0 auto 22px;background:#4eeaff;box-shadow:0 0 15px #19d9ff}.phone-fallback p{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.04em;text-transform:none}.phone-fallback>div{font-size:12px;color:#6beaff}#phone-home{position:absolute;z-index:4;left:20px;top:24px;color:#fff;border:1.5px solid rgba(60,160,255,.6);background:rgba(5,25,58,.55);border-radius:999px;padding:11px 16px;font-size:12px;letter-spacing:.15em;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 0 18px rgba(30,130,255,.4)}@keyframes rise{to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.6;transform:translateX(-50%) scaleX(.82)}}@keyframes fade{to{opacity:1}}@keyframes beam{0%{opacity:0;transform:scaleX(.02)}15%{opacity:1}100%{opacity:1;transform:scaleX(1)}}
+/* Supplied perspective stage artwork */
+.phone-bg{background-image:linear-gradient(rgba(2,11,28,.08),rgba(2,11,28,.08)),url("assets/Perspective stage - unlit.png");background-position:center;background-size:cover;background-repeat:no-repeat}
+.phone-card.is-selected{animation:phone-select .38s ease both!important;filter:brightness(1.32)}@keyframes phone-select{0%{transform:scale(1)}45%{transform:scale(1.04);filter:brightness(1.45) drop-shadow(0 0 22px rgba(84,224,255,.95))}100%{transform:scale(1.01);filter:brightness(1.2)}}
+.phone-face::before{display:none!important}
+.phone-card{will-change:transform,opacity,filter}.phone-bg,.phone-floor,.phone-beam{will-change:background-position,transform,opacity}.phone-face{transform-style:preserve-3d}
+.phone-header #phone-logo,.phone-card{animation:none;opacity:0}.phone-beam{opacity:0;animation:beam 2.2s cubic-bezier(.65,0,.2,1) .6s forwards}
 
-    <span class="phone-face">
-        <img src="assets/uae-pass.png" alt="UAE PASS" />
-    </span>
+html{overflow-y:auto}
+body{overflow:visible}
+.phone-cards{padding-top:28px;padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px))}
 
-    <span class="phone-glow"></span>
-</a> -->
-        <a class="phone-card" href="uaepay://" data-project="UAEPay" data-link="uaepay://" data-fallback-ios="https://apps.apple.com/ae/app/uaepay/id6754443610" data-fallback-android="https://play.google.com/store/apps/details?id=ae.uaepay" aria-label="Open UAEPay"><span class="phone-face"><img src="assets/uaepay.png" alt="UAEPay" /></span><span class="phone-glow"></span></a>
-      </section>
-      <section id="phone-video" aria-hidden="true" aria-label="Project video">
-        <video id="phone-player" playsinline controls></video>
-        <div class="phone-fallback"><div>TDRA DIGITAL INITIATIVE</div><strong id="phone-title"></strong><span></span><p>Project video playback is ready for the final media asset.</p></div>
-        <button id="phone-home" type="button" aria-label="Return home">HOME</button>
-      </section>
-    </main>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="phone.js"></script>
-  </body>
-</html>
+@media (max-height:800px){
+  .phone-header{padding-top:24px}
+  .phone-header #phone-logo{margin-top:clamp(16px,5svh,42px)}
+  .phone-beam{margin-top:44px}
+  .phone-beam .beam-line{top:-30px;background-position:center top}
+  .phone-cards{gap:clamp(24px,4.8svh,40px)}
+}
