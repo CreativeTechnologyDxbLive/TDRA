@@ -8,12 +8,18 @@
 
 html{overflow-y:auto}
 body{overflow:visible}
-.phone-cards{padding-top:28px;padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px))}
+.phone-beam{margin-top:36px}
+.phone-beam .beam-line{
+  top:0;
+  height:auto;
+  aspect-ratio:5106 / 2876;
+  background-position:center top;
+  transform:translateY(-21%);
+}
+.phone-cards{padding-top:34px;padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px))}
 
 @media (max-height:800px){
   .phone-header{padding-top:24px}
   .phone-header #phone-logo{margin-top:clamp(16px,5svh,42px)}
-  .phone-beam{margin-top:44px}
-  .phone-beam .beam-line{top:-30px;background-position:center top}
   .phone-cards{gap:clamp(24px,4.8svh,40px)}
 }
