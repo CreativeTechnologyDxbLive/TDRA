@@ -5,3 +5,14 @@
 .phone-face::before{display:none!important}
 .phone-card{will-change:transform,opacity,filter}.phone-bg,.phone-floor,.phone-beam{will-change:background-position,transform,opacity}.phone-face{transform-style:preserve-3d}
 .phone-header #phone-logo,.phone-card{animation:none;opacity:0}.phone-beam{opacity:0;animation:beam 2.2s cubic-bezier(.65,0,.2,1) .6s forwards}
+
+html{overflow-y:auto}
+body{overflow:visible}
+.phone-cards{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px))}
+
+@media (max-height:800px){
+  .phone-header{padding-top:24px}
+  .phone-header #phone-logo{margin-top:clamp(16px,5svh,42px)}
+  .phone-beam{margin-top:28px}
+  .phone-cards{gap:clamp(24px,4.8svh,40px)}
+}
